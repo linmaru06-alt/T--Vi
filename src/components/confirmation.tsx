@@ -7,6 +7,7 @@ import { defaultBirthInput } from "@/lib/demo-data";
 import type { BirthInput } from "@/lib/types";
 import { createBirthProfileAction } from "@/features/birth-profile/actions";
 import { birthProfileSchema, type BirthProfileActionState } from "@/features/birth-profile/schemas";
+import { saveLocalBirthProfile } from "@/features/birth-profile/local-store";
 
 const relationLabels = { self: "Bản thân", family: "Gia đình", friend: "Bạn bè", other: "Khác" };
 const genderLabels = { female: "Nữ", male: "Nam", other: "Khác" };
@@ -51,8 +52,9 @@ export function Confirmation({ persistenceEnabled }: { persistenceEnabled: boole
   }, [router, state]);
 
   function createChart() {
-    localStorage.setItem("an-tam.latest-chart", JSON.stringify({ ...data, createdAt: new Date().toISOString() }));
-    router.push("/la-so");
+    const profile = saveLocalBirthProfile(data);
+    sessionStorage.removeItem("an-tam.birth-input");
+    router.push(`/la-so?profileId=${profile.id}`);
   }
 
   return <form className="summary-card card" action={persistenceEnabled ? formAction : undefined} onSubmit={persistenceEnabled ? undefined : (event) => { event.preventDefault(); createChart(); }}>

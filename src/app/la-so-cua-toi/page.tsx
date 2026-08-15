@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon } from "@/components/icons";
+import { BirthProfileCollection } from "@/components/birth-profile-collection";
 import { PageIntro } from "@/components/site-shell";
+import { listMyBirthProfiles } from "@/features/birth-profile/actions";
 
 export const metadata: Metadata = { title: "Lá số của tôi" };
-const charts = [{ name: "Lá số của tôi", relation: "Bản thân", date: "18/08/1996", symbol: "命" }, { name: "Mẹ", relation: "Gia đình", date: "04/03/1968", symbol: "福" }, { name: "Người bạn thân", relation: "Bạn bè", date: "22/11/1995", symbol: "友" }];
-export default function CollectionPage() { return <div className="container"><PageIntro eyebrow="Không gian riêng tư" title="Lá số của tôi" description="Lưu trữ và mở lại những lá số bạn được phép quản lý." action={<Link href="/#lap-la-so" className="btn btn-primary">+ Tạo lá số mới</Link>}/><div className="toolbar"><label className="search"><Icon name="search" width="18"/><span className="sr-only">Tìm kiếm</span><input placeholder="Tìm theo tên lá số..."/></label><button className="btn btn-secondary">Tất cả quan hệ</button><button className="btn btn-secondary">Mới cập nhật</button></div><div className="grid collection-grid" style={{marginTop:24}}>{charts.map((chart) => <article className="chart-tile card" key={chart.name}><div className="tile-top"><span className="tag">{chart.relation}</span><button className="kebab" aria-label={`Thao tác với ${chart.name}`}>•••</button></div><div className="tile-symbol">{chart.symbol}</div><h3>{chart.name}</h3><div className="meta"><span>{chart.date}</span><span>·</span><span>GMT+7</span></div><Link className="btn btn-ghost" href="/la-so">Mở lá số <Icon name="arrow" width="16"/></Link></article>)}</div></div>; }
+export default async function CollectionPage() { const profiles = await listMyBirthProfiles(); return <div className="container"><PageIntro eyebrow="Không gian riêng tư" title="Lá số của tôi" description="Lưu trữ và mở lại những lá số bạn được phép quản lý." action={<Link href="/#lap-la-so" className="btn btn-primary">+ Tạo lá số mới</Link>}/><BirthProfileCollection serverProfiles={profiles}/></div>; }

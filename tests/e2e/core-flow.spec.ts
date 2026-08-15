@@ -8,7 +8,7 @@ test("birth input flows through confirmation to the chart shell", async ({ page 
   await expect(page).toHaveURL(/\/xac-nhan$/);
   await expect(page.getByRole("heading", { name: "Xác nhận thông tin" })).toBeVisible();
   await page.getByRole("button", { name: "Xác nhận & lập lá số" }).click();
-  await expect(page).toHaveURL(/\/la-so$/);
+  await expect(page).toHaveURL(/\/la-so(?:\?.*)?$/);
   await expect(page.getByText("Engine chưa kích hoạt")).toBeVisible();
   await expect(page.getByText(/Nội dung AI chỉ nhằm mục đích tham khảo/)).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("core-flow.png"), fullPage: true });
