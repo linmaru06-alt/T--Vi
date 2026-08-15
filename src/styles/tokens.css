@@ -1,0 +1,36 @@
+:root {
+  /* Google Stitch FINAL HANDOFF color contract */
+  --color-primary: #b52619;
+  --color-primary-dark: #920603;
+  --color-primary-soft: #ffedea;
+  --color-secondary: #1b1c1a;
+  --color-tertiary: #faf9f5;
+  --color-neutral: #444748;
+  --color-surface: #fffdf9;
+  --color-line: #e4e2df;
+  --color-muted: #777774;
+  --color-success: #526b5b;
+  --color-warning: #b88a3b;
+
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 18px 60px rgba(72, 45, 30, 0.09);
+  --content-max: 1180px;
+  --touch-target: 44px;
+}

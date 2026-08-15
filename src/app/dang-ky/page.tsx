@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Đăng ký" };
+export default function RegisterPage() { return <div className="auth-wrap"><section className="auth-card card"><p className="eyebrow">Bắt đầu cùng An Tâm</p><h1>Tạo tài khoản</h1><p>Dùng email để lưu và quản lý các lá số của bạn.</p><form><div className="field"><label htmlFor="name">Tên hiển thị</label><input id="name" autoComplete="name" required placeholder="Bạn muốn được gọi là gì?"/></div><div className="field"><label htmlFor="email">Email</label><input id="email" type="email" autoComplete="email" required placeholder="ban@example.com"/></div><div className="field"><label htmlFor="password">Mật khẩu</label><input id="password" type="password" autoComplete="new-password" minLength={8} required placeholder="Ít nhất 8 ký tự"/></div><button className="btn btn-primary" type="submit">Tạo tài khoản</button></form><p className="auth-meta">Đã có tài khoản? <Link href="/dang-nhap">Đăng nhập</Link></p></section></div>; }

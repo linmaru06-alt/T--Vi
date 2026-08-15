@@ -1,0 +1,4 @@
+confirmModulesPurge: false
+strictDepBuilds: false
+allowBuilds:
+  unrs-resolver: false

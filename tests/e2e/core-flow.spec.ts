@@ -1,0 +1,24 @@
+import { expect, test } from "@playwright/test";
+
+test("birth input flows through confirmation to the chart shell", async ({ page }, testInfo) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Gặp gỡ chính mình");
+  await page.getByLabel("Tên lá số").fill("Lá số E2E");
+  await page.getByRole("button", { name: "Tiếp tục xác nhận" }).click();
+  await expect(page).toHaveURL(/\/xac-nhan$/);
+  await expect(page.getByRole("heading", { name: "Xác nhận thông tin" })).toBeVisible();
+  await page.getByRole("button", { name: "Xác nhận & lập lá số" }).click();
+  await expect(page).toHaveURL(/\/la-so$/);
+  await expect(page.getByText("Engine chưa kích hoạt")).toBeVisible();
+  await expect(page.getByText(/Nội dung AI chỉ nhằm mục đích tham khảo/)).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("core-flow.png"), fullPage: true });
+});
+
+test("all primary public shells are reachable", async ({ page }) => {
+  const routes = ["/", "/la-so-cua-toi", "/kham-pha", "/cong-dong", "/chuyen-gia", "/dang-nhap", "/dang-ky"];
+  for (const route of routes) {
+    const response = await page.goto(route);
+    expect(response?.ok(), `${route} should return a successful response`).toBeTruthy();
+    await expect(page.locator("main")).toBeVisible();
+  }
+});
