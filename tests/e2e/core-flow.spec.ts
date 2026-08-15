@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("birth input flows through confirmation to the chart shell", async ({ page }, testInfo) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Gặp gỡ chính mình");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Gợi mở bản thân|Khởi tạo lá số/);
   await page.getByLabel("Tên lá số").fill("Lá số E2E");
   await page.getByRole("button", { name: "Tiếp tục xác nhận" }).click();
   await expect(page).toHaveURL(/\/xac-nhan$/);

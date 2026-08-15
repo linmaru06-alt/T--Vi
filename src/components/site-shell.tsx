@@ -10,11 +10,11 @@ const nav = [
 ] as const;
 
 export function Logo() {
-  return <Link className="brand" href="/" aria-label="An Tâm Tử Vi AI — Trang chủ"><span className="brand-mark">安</span><span><strong>An Tâm</strong><small>Tử Vi AI</small></span></Link>;
+  return <Link className="brand" href="/" aria-label="Tử Vi AI — Trang chủ"><strong>Tử Vi<br className="desktop-brand-break"/> AI</strong></Link>;
 }
 
 export function Header() {
-  return <header className="site-header"><div className="header-inner"><Logo/><nav className="desktop-nav" aria-label="Điều hướng chính">{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav><Link href="/dang-nhap" className="account-link"><Icon name="user" width="19"/> <span>Tài khoản</span></Link></div></header>;
+  return <header className="site-header"><div className="header-inner"><button className="mobile-menu-button" type="button" aria-label="Mở menu"><Icon name="menu" width="28"/></button><Logo/><nav className="desktop-nav" aria-label="Điều hướng chính">{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}<Link href="/tai-khoan">Tài khoản</Link></nav><div className="header-actions" aria-hidden="true"><span>▣</span><span>♢</span></div><Link href="/#lap-la-so" className="header-cta">Lập lá số miễn phí</Link><Link href="/dang-nhap" className="account-link" aria-label="Đăng nhập"><Icon name="user" width="26"/></Link></div></header>;
 }
 
 export function MobileNav() {
